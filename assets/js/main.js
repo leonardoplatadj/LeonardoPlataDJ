@@ -1,3 +1,6 @@
+// Cielo sale el 11 de diciembre de 2026 (hora de México): cambia "pre-save" por "escuchar"
+if (Date.now() >= Date.parse('2026-12-11T00:00:00-06:00')) document.body.classList.add('lanzado');
+
 {
   // Idioma ES / EN
   const body = document.body;
