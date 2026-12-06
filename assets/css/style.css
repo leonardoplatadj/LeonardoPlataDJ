@@ -132,3 +132,13 @@ footer{border-top:1px solid var(--linea);padding:56px var(--pad) 40px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* Cielo: textos antes y después del 11.12.26 */
+.post{display:none}
+body.lanzado .pre{display:none}
+body.lanzado .post{display:inline}
+/* Próximas fechas (Bandsintown) */
+.fechas .bit-wrap{max-width:900px;margin:0 auto;padding:0 var(--pad);font-family:"Montserrat","Helvetica Neue",Arial,sans-serif}
+.fechas .bit-more{text-align:center;margin:28px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.fechas .bit-more a{color:var(--humo)}
+.fechas .bit-more a:hover{color:var(--rojo-s)}
