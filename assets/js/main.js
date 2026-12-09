@@ -79,3 +79,34 @@ if (Date.now() >= Date.parse('2026-12-11T00:00:00-06:00')) document.body.classLi
     update();
   });
 }
+
+// Formulario de booking: arma el mensaje y lo abre en WhatsApp o en el correo
+{
+  const WA = '524423860838'; // número de WhatsApp con lada, solo dígitos (ej. 52442XXXXXXX). Vacío = se oculta el botón.
+  const MAIL = 'leonard.plata@gmail.com';
+  const form = document.getElementById('bk-form');
+  if (form) {
+    const waBtn = form.querySelector('.bk-wa');
+    if (WA) waBtn.hidden = false;
+    const err = form.querySelector('.bk-err');
+    let via = 'mail';
+    form.querySelectorAll('button[type=submit]').forEach((b) => b.addEventListener('click', () => { via = b.dataset.via; }));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(form));
+      if (!f.nombre.trim() || !f.lugar.trim() || !f.ciudad.trim()) { err.hidden = false; return; }
+      err.hidden = true;
+      const en = document.body.dataset.showLang === 'en';
+      const lines = en
+        ? ['Hi Leo! I want to book you.', '', 'Name: ' + f.nombre, 'Venue / event: ' + f.lugar, 'City: ' + f.ciudad, f.fecha ? 'Date: ' + f.fecha : '', f.aforo ? 'Capacity: ' + f.aforo : '', f.mensaje ? '\n' + f.mensaje : '']
+        : ['¡Hola Leo! Quiero contratarte.', '', 'Nombre: ' + f.nombre, 'Lugar / evento: ' + f.lugar, 'Ciudad: ' + f.ciudad, f.fecha ? 'Fecha: ' + f.fecha : '', f.aforo ? 'Aforo: ' + f.aforo : '', f.mensaje ? '\n' + f.mensaje : ''];
+      const text = lines.filter((l, i) => l !== '' || i === 1).join('\n');
+      if (via === 'wa' && WA) {
+        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      } else {
+        const subject = (en ? 'Booking: ' : 'Booking: ') + f.lugar + ' · ' + f.ciudad;
+        location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      }
+    });
+  }
+}
