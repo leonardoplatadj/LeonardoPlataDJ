@@ -107,7 +107,7 @@
 </section>
 
 <section class="campaign short" id="en-vivo" aria-labelledby="live-t">
-  <img src="assets/img/cabina.jpg" alt="Leonardo Plata de espaldas en la cabina con los brazos arriba" loading="lazy" style="object-position:50% 35%">
+  <video src="assets/video/en-vivo.mp4" poster="assets/video/en-vivo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Leonardo Plata en cabina con la pista llena y chispas"></video>
   <div class="copy">
     <p class="eyebrow"><span lang="es">En vivo · +1,000 shows</span><span lang="en">Live · 1,000+ shows</span></p>
     <h2 class="title" id="live-t"><span lang="es">Cada noche,<br>una pista distinta</span><span lang="en">Every night,<br>a different floor</span></h2>
@@ -140,7 +140,22 @@
   <div class="copy">
     <img class="logo-r" src="assets/img/logo-rojo.png" alt="Leonardo Plata" loading="lazy">
     <p class="eyebrow" id="bk-t"><span lang="es">Booking y contrataciones</span><span lang="en">Booking</span></p>
+    <h2 class="bk-title"><span lang="es">Lleva la noche a tu club</span><span lang="en">Bring the night to your club</span></h2>
+    <form class="bk-form" id="bk-form" novalidate>
+      <label><span lang="es">Tu nombre</span><span lang="en">Your name</span><input name="nombre" required autocomplete="name"></label>
+      <label><span lang="es">Club, festival o evento</span><span lang="en">Club, festival or event</span><input name="lugar" required></label>
+      <label><span lang="es">Ciudad y país</span><span lang="en">City and country</span><input name="ciudad" required></label>
+      <label><span lang="es">Fecha</span><span lang="en">Date</span><input name="fecha" type="date"></label>
+      <label><span lang="es">Aforo</span><span lang="en">Capacity</span><input name="aforo" inputmode="numeric"></label>
+      <label class="full"><span lang="es">Cuéntame del evento</span><span lang="en">Tell me about the event</span><textarea name="mensaje" rows="3"></textarea></label>
+      <div class="bk-btns full">
+        <button type="submit" data-via="wa" class="bk-wa" hidden><span lang="es">Enviar por WhatsApp</span><span lang="en">Send via WhatsApp</span></button>
+        <button type="submit" data-via="mail" class="bk-mail"><span lang="es">Enviar por correo</span><span lang="en">Send by email</span></button>
+      </div>
+      <p class="bk-err full" role="alert" hidden><span lang="es">Llena nombre, lugar y ciudad.</span><span lang="en">Please add name, venue and city.</span></p>
+    </form>
     <a class="mail" href="mailto:leonard.plata@gmail.com">leonard.plata@gmail.com</a>
+    <p class="wa-line"><a href="https://wa.me/524423860838">WhatsApp · +52 442 386 0838</a></p>
     <p class="rider">Rider · Pioneer XDJ-RX3 · DJM-900NXS · CDJ-2000NXS2</p>
   </div>
 </section>
@@ -162,6 +177,7 @@
     <div>
       <h4>Booking</h4>
       <a href="mailto:leonard.plata@gmail.com">leonard.plata@gmail.com</a>
+      <a href="https://wa.me/524423860838">WhatsApp · +52 442 386 0838</a>
       <a href="#inicio"><span lang="es">Volver arriba</span><span lang="en">Back to top</span></a>
     </div>
   </div>
