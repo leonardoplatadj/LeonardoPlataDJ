@@ -142,3 +142,21 @@ body.lanzado .post{display:inline}
 .fechas .bit-more{text-align:center;margin:28px 0 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .fechas .bit-more a{color:var(--humo)}
 .fechas .bit-more a:hover{color:var(--rojo-s)}
+
+/* Formulario de booking */
+.bk-title{font-weight:300;font-size:clamp(26px,3.4vw,44px);letter-spacing:.04em;margin:6px 0 26px}
+.bk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;text-align:left;margin:0 auto 34px;max-width:640px}
+.bk-form .full{grid-column:1/-1}
+.bk-form label{display:flex;flex-direction:column;gap:6px;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--humo)}
+.bk-form input,.bk-form textarea{font:400 15px/1.4 "Montserrat",sans-serif;color:var(--hueso);background:rgba(0,0,0,.55);border:1px solid var(--linea);padding:12px 14px;border-radius:0;letter-spacing:.02em;text-transform:none;min-height:46px}
+.bk-form input:focus,.bk-form textarea:focus{outline:none;border-color:var(--hueso)}
+.bk-form input[type=date]{color-scheme:dark}
+.bk-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.bk-btns button{font:600 11px/1 "Montserrat",sans-serif;letter-spacing:.24em;text-transform:uppercase;padding:16px 26px;min-height:48px;cursor:pointer;border:1px solid var(--hueso);background:none;color:var(--hueso);transition:background .2s,color .2s,border-color .2s}
+.bk-btns button:hover{background:var(--hueso);color:#000}
+.bk-btns .bk-wa{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.bk-btns .bk-wa:hover{background:var(--rojo-s);border-color:var(--rojo-s);color:#fff}
+.bk-err{color:var(--rojo-s);font-size:12px;letter-spacing:.08em;text-align:center;margin:0}
+.campaign>video{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.bk-form{grid-template-columns:1fr}}
+.wa-line{margin:0 0 18px}.wa-line a{font-size:13px;letter-spacing:.14em;text-decoration:none;color:var(--hueso);border-bottom:1px solid var(--rojo)}.wa-line a:hover{color:var(--rojo-s)}
